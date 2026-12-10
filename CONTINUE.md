@@ -1,30 +1,21 @@
 # CONTINUE · Lunar Strike OS
 
-You are in an existing door. Do not start over. Do not invent Helix here. Do not invent Lunar Spark here.
+Continue this existing public entrance; do not create another platform. Moon retains creative authorship and the final release decision.
 
-Moon is one human. The seats do not share memory. This file is the shared desk for **this** door only.
+## Current release rule
 
-```
-Moon     final human cut
-Pakin    continuity of the art book
-Grok     this runtime
-others   read gas.json before touching a second door
-```
+Only Lunar Strike OS and canonical One Tiny Spark are active public destinations. Other projects are closed, noninteractive “พบกันเร็ว ๆ นี้” art cards. A closed card has no anchor, click handler, form, focusable control or concealed destination. Do not recreate old FLASH, forge, builder, editor, room registry or local draft functions.
 
-## What this door owns
+## Source and build
 
-Art book. FLASH. Understand → Stand → Strike.
+Edit the current `public/` website and `vercel.json`. The repository-root legacy application and registry are historical material, not release inputs. `node build.mjs` exports only `public/` into `dist/`, rejects hidden files and symlinks, and removes stale output first. Vercel's release source remains `public/`.
 
-The person writes the sentence. The system does not diagnose, sell, or finish it.
+## Boundaries
 
-## What this door does not own
+No navigation or connection from this website into private work areas. Do not add internal project URLs, privileged endpoints, tokens, personal records, deployment bypasses or external integration settings. Private project security must be enforced at its own service; removing a public link is not an authentication control.
 
-- Helix contract — https://helix-panel-gamma.vercel.app/
-- Lunar Spark, the living lab, not a clinic — https://project25706.websitepublisher.ai/lunar-spark.html
-- Any `*.grok.me` preview
+Keep styles, fonts and artwork local. Preserve required licensing notices. No JavaScript, input forms, trackers or external font/script dependencies belong to the current static gate. One Tiny Spark remains in its own existing home; do not copy its runtime or modify its manuscripts here.
 
-## How to edit
+## Before release
 
-One justified repair. Do not copy Spark laws into Strike. Do not copy the Helix contract into this page. If a truth already lives on another door, link it from `gas.json`. Do not paste it.
-
-If you cannot fetch this repo, say so. Do not rebuild it from imagination.
+Inspect the actual distribution, verify every active destination, confirm locked-card behavior and security headers, and test anonymous production access plus absence of removed routes. Record untested browsers honestly. A configuration file or source check alone does not prove the deployed site passes.
