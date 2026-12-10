@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {products,questions,rankProducts,recommendationLanes,validAnswers,productById} from '../public/discover/catalog.mjs';
+const ids=new Set(products.map(p=>p.id));assert.equal(ids.size,products.length);
+assert.equal(questions.length,6);
+assert.deepEqual(validAnswers({intent:'evil',context:'<script>',format:'read',unknown:'x'}),{format:'read'});
+assert.deepEqual(validAnswers({}),{});
+assert.equal(rankProducts({})[0].id,'spark');
+assert.deepEqual(rankProducts({}).map(p=>p.id),rankProducts({}).map(p=>p.id));
+const novel=rankProducts({intent:'story',time:'long',format:'read',tone:'dark',depth:'deep',context:'everyday'});assert.equal(novel[0].id,'novel');
+const calm=rankProducts({intent:'rest',time:'short',format:'listen',tone:'gentle',depth:'light',context:'everyday'});assert.equal(calm[0].id,'spark');assert.ok(calm.findIndex(p=>p.id==='novel')>3);
+const med=recommendationLanes({intent:'learn',time:'long',format:'read',tone:'practical',depth:'deep',context:'clinical'});assert.equal(med.free[0].id,'clinical');assert.equal(med.free.find(p=>p.status==='available').id,'spark-family');
+const ai=rankProducts({intent:'make',time:'long',format:'read',tone:'practical',depth:'deep',context:'digital'});assert.equal(ai[0].id,'ai');
+const english=rankProducts({intent:'learn',time:'short',format:'listen',tone:'practical',depth:'light',context:'language'});assert.equal(english[0].id,'english');
+assert.equal(productById('https://private.invalid').id,'spark');
+for(const p of products){assert.ok(['free','paid','undecided'].includes(p.lane));assert.ok(!p.href||['https://one-tiny-spark-audio-artbook.dkim31262.chatgpt.site/','https://one-tiny-spark-audio-artbook.dkim31262.chatgpt.site/universal/','https://one-tiny-spark-audio-artbook.dkim31262.chatgpt.site/family/'].includes(p.href));if(p.status!=='available')assert.equal(p.href,null);}
+for(const p of rankProducts({intent:'story',format:'mixed'}))assert.ok(Number.isFinite(p.score));
+console.log('Discovery ranking checks passed: empty, unknown, deterministic ties, rest, novel, clinical, AI and language routes.');
+const calmLane=recommendationLanes({intent:'rest',time:'short',format:'listen',tone:'gentle',depth:'light',context:'everyday'});
+assert.ok(!calmLane.paid.some(p=>p.id==='novel'),'gentle users never receive dark novel as recommended');
+const generalDeep=recommendationLanes({intent:'story',time:'long',format:'read',tone:'dark',depth:'deep',context:'everyday'});
+assert.ok(!generalDeep.free.some(p=>p.id==='clinical'),'clinical manual requires explicit clinical interest');
+assert.ok(generalDeep.paid.some(p=>p.id==='novel'));
+const onlyFormat=recommendationLanes({format:'read',depth:'deep'});
+assert.ok(!onlyFormat.free.some(p=>p.id==='clinical'));
+const skipped=recommendationLanes({});assert.equal(skipped.personalized,false);assert.equal(skipped.paid.length,0);assert.equal(skipped.other.length,0);assert.ok(skipped.free.every(p=>p.status==='available'));
+const noPaid=recommendationLanes({intent:'make',time:'short',format:'listen',tone:'practical',depth:'light',context:'language'});
+assert.equal(noPaid.paid.length,0,'empty lane is preferable to forced incompatible product');
+for(const answers of [{intent:'rest'},{context:'digital'},{tone:'gentle'},{format:'read',depth:'deep'}])for(const lane of Object.values(recommendationLanes(answers)).filter(Array.isArray))for(const p of lane)assert.ok(p.score>0);
+assert.ok(products.some(p=>p.id==='clinical')&&products.some(p=>p.id==='novel'),'eligibility never removes voluntary catalogue choices');
+console.log('Eligibility regression checks passed: negative/dark exclusions, clinical opt-in, skip-all defaults and empty paid lane.');
+
+assert.equal(productById('spark').href,'https://one-tiny-spark-audio-artbook.dkim31262.chatgpt.site/universal/');
+assert.equal(productById('spark-family').href,'https://one-tiny-spark-audio-artbook.dkim31262.chatgpt.site/family/');

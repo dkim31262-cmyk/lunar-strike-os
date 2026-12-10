@@ -14,7 +14,7 @@ Edit the current `public/` website and `vercel.json`. The repository-root legacy
 
 No navigation or connection from this website into private work areas. Do not add internal project URLs, privileged endpoints, tokens, personal records, deployment bypasses or external integration settings. Private project security must be enforced at its own service; removing a public link is not an authentication control.
 
-Keep styles, fonts and artwork local. Preserve required licensing notices. No JavaScript, input forms, trackers or external font/script dependencies belong to the current static gate. One Tiny Spark remains in its own existing home; do not copy its runtime or modify its manuscripts here.
+Keep styles, fonts and artwork local. Preserve required licensing notices. The cover itself needs no JavaScript. `/discover/` uses only same-origin modules for six preference choices and a conceptual WebGL/CSS 3D book viewer; no answer persistence, telemetry, external API, input form, checkout or external font/script dependency is permitted. The only external destinations are the canonical One Tiny Spark root and its exact `/universal/` and `/family/` edition paths. One Tiny Spark remains in its own existing home; do not copy its runtime or modify its manuscripts here.
 
 ## Before release
 
